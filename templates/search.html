@@ -1,0 +1,45 @@
+{% extends 'flatpages/default.html' %}
+{% load static %}
+
+{% block title %}Поиск новостей{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <h2>Поиск новостей</h2>
+
+    <form method="get" action="{% url 'news:search' %}">
+        <div class="filter-form">
+            {{ filter.form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primary">Найти</button>
+        <a href="{% url 'news:search' %}" class="btn btn-secondary">Сбросить</a>
+    </form>
+
+    {% if filter.qs %}
+        <div class="search-results">
+            <h3>Найдено результатов: {{ filter.qs.count }}</h3>
+            <div class="news-list">
+                {% for post in filter.qs %}
+                <div class="news-item">
+                    <h4>
+                        <a href="{% url 'news:news_detail' post.id %}">{{ post.title }}</a>
+                    </h4>
+                    <p class="post-meta">
+                        Автор: {{ post.author.username }} |
+                        Дата: {{ post.dataCreations|date:"d E Y" }} |
+                        Категория: {{ post.get_category_display }}
+                    </p>
+                    <p>{{ post.content|truncatewords:30 }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        {% if request.GET %}
+            <p class="no-results">По вашему запросу ничего не найдено.</p>
+        {% else %}
+            <p class="info">Заполните форму для поиска новостей.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

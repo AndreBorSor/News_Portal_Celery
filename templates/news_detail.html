@@ -1,0 +1,20 @@
+{% extends 'flatpages/default.html' %}
+{% load censor %}
+{% block title %}
+{{ post.title }}
+{% endblock %}
+
+{% block content %}
+<h1>{{ post.title|censor }}</h1>
+<p><strong>Дата публикации:</strong> {{ post.dataCreations|date:"d E Y H:i" }}</p>
+<p><strong>Автор:</strong> {{ post.author.authorUser.username }}</p>
+<hr>
+<p>{{ post.text|censor }}</p>
+
+{% if user.is_authenticated and post.author.authorUser == user %}
+  <div style="margin-top: 20px;">
+    <a href="{% url 'news:news_edit' post.id %}" class="btn btn-warning">✏️ Изменить</a>
+    <a href="{% url 'news:news_delete' post.id %}" class="btn btn-danger">🗑️ Удалить</a>
+  </div>
+{% endif %}
+{% endblock %}

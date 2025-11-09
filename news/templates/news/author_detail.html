@@ -1,0 +1,44 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+Публикации автора {{ author.authorUser.username }}
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>📰 Новости от {{ author.authorUser.username }}</h2>
+
+  {% if posts %}
+    <table class="table table-striped mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>Заголовок</th>
+          <th>Дата</th>
+          <th>Краткое описание</th>
+          <th>Подробнее</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+          <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.dataCreations|date:"d.m.Y H:i" }}</td>
+            <td>{{ post.text|truncatechars:100 }}</td>
+            <td>
+              <a href="{% url 'news:news_detail' post.id %}" class="btn btn-sm btn-outline-primary">Открыть</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-muted mt-3">Автор пока не опубликовал ни одной новости.</p>
+  {% endif %}
+
+
+  <a href="{% url 'sign:user_profile' %}" class="btn btn-outline-secondary mt-3">
+  🔙 Назад в профиль
+</a>
+
+</div>
+{% endblock content %}

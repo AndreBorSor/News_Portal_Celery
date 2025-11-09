@@ -1,0 +1,54 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}Профиль пользователя{% endblock title %}
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="shadow-lg border-0 rounded-4 p-4 text-center" style="width: 100%; max-width: 600px;">
+    <h4 class="text-primary">Страница авторизованного пользователя</h4>
+    <h3 class="text-danger">{{ user.username }}</h3>
+
+    <!-- Кнопка выхода -->
+    <form action="{% url 'sign:logout' %}" method="post" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-primary mt-2">Выйти</button>
+    </form>
+
+    <!-- Подписка -->
+    <a href="{% url 'news:category_list' %}" class="btn btn-outline-success mt-2">
+      🔔 Управление подпиской
+    </a>
+
+    <!-- Авторство -->
+    {% if not is_author %}
+      <a href="{% url 'sign:be_author' %}" class="btn btn-outline-success mt-2">✍️ Стать автором</a>
+    {% else %}
+      {% if has_posts %}
+        <a href="{% url 'news:author_detail' author.id %}" class="btn btn-outline-secondary mt-2">
+          👤 Вы автор (смотреть публикации)
+        </a>
+      {% else %}
+        <button class="btn btn-outline-secondary mt-2" disabled aria-disabled="true">
+          👤 Вы автор (нет публикаций)
+        </button>
+      {% endif %}
+    {% endif %}
+
+    <!-- Возврат -->
+    <a href="{% url 'news:news_list' %}" class="btn btn-outline-secondary mt-3">🔙 Вернуться к новостям</a>
+  </div>
+</div>
+
+<!-- Сообщения -->
+{% if messages %}
+  <div class="container mt-3 d-flex justify-content-center">
+    <div style="width: 100%; max-width: 600px;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} mb-2">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,15 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}Регистрация{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <h4>Регистрация нового пользователя</h4>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Зарегистрироваться">
+  </form>
+  <p class="mt-3">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</div>
+{% endblock content %}

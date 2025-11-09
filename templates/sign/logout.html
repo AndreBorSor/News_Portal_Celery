@@ -1,0 +1,12 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+<h4>Выход из системы</h4>
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <h4>Вы вышли из системы</h4>
+  <p><a href="{% url 'login' %}">Войти снова</a></p>
+</div>
+{% endblock content %}
